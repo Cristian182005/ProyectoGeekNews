@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () =>{
+document.addEventListener('DOMContentLoaded', () => {
     let formLogin = document.getElementById('loginForm');
 
     if(formLogin){
@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () =>{
             event.preventDefault();
 
             let correoLogin = document.getElementById('correoLogin').value.trim();
-            let passwordLogin  = document.getElementById('passwordLogin').value.trim();
+            let passwordLogin = document.getElementById('passwordLogin').value.trim();
 
             let usuarios = JSON.parse(localStorage.getItem('usuariosRegistrados')) || [];
 
@@ -20,10 +20,10 @@ document.addEventListener('DOMContentLoaded', () =>{
                     correo: usuarioEncontrado.correo
                 }));
                 alert(`¡Bienvenido, ${usuarioEncontrado.nombre}!`);
-                window.location.href = '/yallico.html';
-            }else{
-                alert('Correo o contraseña incorrectos')
+                window.location.href = '../yallico.html'; // Asegúrate que esta ruta es correcta
+            } else {
+                alert('Correo o contraseña incorrectos');
             }
-        })
+        });
     }
-})
+});

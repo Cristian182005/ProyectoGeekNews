@@ -204,3 +204,123 @@ document.querySelectorAll('.navegacion a').forEach(link => {
     menuBtn.innerHTML = '☰';
   });
 });
+
+
+// Sistema de comentarios y reacciones
+let usuarioLogueado = null;
+
+// Verificar usuario al cargar la página
+function verificarUsuarioLogueado() {
+    const usuarioGuardado = localStorage.getItem('usuarioActual');
+    if (usuarioGuardado) {
+        usuarioLogueado = JSON.parse(usuarioGuardado);
+        actualizarHeaderUsuario();
+    }
+}
+
+// Actualizar el header con el usuario
+function actualizarHeaderUsuario() {
+    const headerLogin = document.querySelector('.login-btn');
+    if (usuarioLogueado && headerLogin) {
+        headerLogin.textContent = usuarioLogueado.nombre;
+        headerLogin.style.backgroundColor = "#4CAF50"; // Verde para indicar logueado
+        headerLogin.classList.add('logged-in');
+        
+        // Configurar para cerrar sesión
+        headerLogin.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (confirm(`¿Cerrar sesión como ${usuarioLogueado.nombre}?`)) {
+                localStorage.removeItem('usuarioActual');
+                usuarioLogueado = null;
+                headerLogin.textContent = "Iniciar sesión";
+                headerLogin.style.backgroundColor = "";
+                headerLogin.classList.remove('logged-in');
+                window.location.reload();
+            }
+        });
+    }
+}
+
+// Enviar comentario
+function enviarComentario(event, idSeccion) {
+    event.preventDefault();
+    
+    verificarUsuarioLogueado(); // Actualiza el estado del usuario
+    
+    if (!usuarioLogueado) {
+        alert("Por favor inicia sesión para comentar");
+        window.location.href = 'login/Login.html'; // Redirige al login
+        return false;
+    }
+    
+    const form = event.target;
+    const texto = form.querySelector('textarea').value;
+    const reaccion = form.querySelector('.reacciones span.active')?.getAttribute('data-reaccion') || null;
+    
+    const comentario = {
+        usuario: usuarioLogueado,
+        texto: texto,
+        reaccion: reaccion,
+        fecha: new Date().toLocaleString()
+    };
+    
+    // Agregar a la lista
+    const lista = document.getElementById(`comentarios-${idSeccion}`);
+    lista.appendChild(crearElementoComentario(comentario));
+    
+    // Resetear formulario
+    form.reset();
+    form.querySelectorAll('.reacciones span').forEach(s => s.classList.remove('active'));
+    
+    return false;
+}
+
+// Crear elemento HTML del comentario
+function crearElementoComentario(comentario) {
+    const div = document.createElement('div');
+    div.className = 'comentario';
+    
+    let reaccionHTML = '';
+    if (comentario.reaccion) {
+        reaccionHTML = `<span class="reaccion-usuario">${obtenerEmojiReaccion(comentario.reaccion)}</span>`;
+    }
+    
+    div.innerHTML = `
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:5px;">
+            <img src="${comentario.usuario.avatar || 'https://i.imgur.com/JqYXQ8E.png'}" 
+                 width="30" height="30" style="border-radius:50%;">
+            <strong>${comentario.usuario.nombre}</strong>
+            ${reaccionHTML}
+        </div>
+        <p>${comentario.texto}</p>
+        <small>${comentario.fecha}</small>
+    `;
+    
+    return div;
+}
+
+// Manejar reacciones
+function agregarReaccion(elemento, tipo) {
+    verificarUsuarioLogueado(); // Actualiza el estado del usuario
+    
+    if (!usuarioLogueado) {
+        alert("Por favor inicia sesión para reaccionar");
+        window.location.href = 'login/Login.html'; // Redirige al login
+        return;
+    }
+    
+    elemento.parentElement.querySelectorAll('span').forEach(s => s.classList.remove('active'));
+    elemento.classList.add('active');
+    elemento.setAttribute('data-reaccion', tipo);
+}
+
+// Helper para emojis
+function obtenerEmojiReaccion(tipo) {
+    const reacciones = {
+        'like': '👍',
+        'love': '❤️',
+        'wow': '😮',
+        'laugh': '😂'
+    };
+    return reacciones[tipo] || '';
+}
