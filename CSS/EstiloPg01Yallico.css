@@ -10,7 +10,7 @@
   --transition: all 0.3s ease;
 }
 
-/* Reset y Base Mobile-First */
+/*Mobile-First */
 * {
   margin: 0;
   padding: 0;

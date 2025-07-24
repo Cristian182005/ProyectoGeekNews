@@ -20,7 +20,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     correo: usuarioEncontrado.correo
                 }));
                 alert(`¡Bienvenido, ${usuarioEncontrado.nombre}!`);
-                window.location.href = '../yallico.html'; // Asegúrate que esta ruta es correcta
+                window.location.href = '../yallico.html'; 
             } else {
                 alert('Correo o contraseña incorrectos');
             }

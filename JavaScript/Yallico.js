@@ -189,15 +189,14 @@ const navegacion = document.querySelector('.navegacion');
 menuBtn.addEventListener('click', () => {
   navegacion.classList.toggle('active');
   
-  // Cambia el icono cuando el menú está abierto
+  
   if(navegacion.classList.contains('active')) {
-    menuBtn.innerHTML = '×'; // Icono de cerrar (X)
+    menuBtn.innerHTML = '×'; 
   } else {
-    menuBtn.innerHTML = '☰'; // Icono de hamburguesa
+    menuBtn.innerHTML = '☰'; 
   }
 });
 
-// Cerrar menú al hacer clic en un enlace (opcional pero recomendado)
 document.querySelectorAll('.navegacion a').forEach(link => {
   link.addEventListener('click', () => {
     navegacion.classList.remove('active');
@@ -206,10 +205,9 @@ document.querySelectorAll('.navegacion a').forEach(link => {
 });
 
 
-// Sistema de comentarios y reacciones
+// Sistema de comentarios 
 let usuarioLogueado = null;
 
-// Verificar usuario al cargar la página
 function verificarUsuarioLogueado() {
     const usuarioGuardado = localStorage.getItem('usuarioActual');
     if (usuarioGuardado) {
@@ -218,15 +216,13 @@ function verificarUsuarioLogueado() {
     }
 }
 
-// Actualizar el header con el usuario
 function actualizarHeaderUsuario() {
     const headerLogin = document.querySelector('.login-btn');
     if (usuarioLogueado && headerLogin) {
         headerLogin.textContent = usuarioLogueado.nombre;
-        headerLogin.style.backgroundColor = "#4CAF50"; // Verde para indicar logueado
+        headerLogin.style.backgroundColor = "#4CAF50"; 
         headerLogin.classList.add('logged-in');
         
-        // Configurar para cerrar sesión
         headerLogin.addEventListener('click', (e) => {
             e.preventDefault();
             if (confirm(`¿Cerrar sesión como ${usuarioLogueado.nombre}?`)) {
@@ -241,15 +237,14 @@ function actualizarHeaderUsuario() {
     }
 }
 
-// Enviar comentario
 function enviarComentario(event, idSeccion) {
     event.preventDefault();
     
-    verificarUsuarioLogueado(); // Actualiza el estado del usuario
+    verificarUsuarioLogueado(); 
     
     if (!usuarioLogueado) {
         alert("Por favor inicia sesión para comentar");
-        window.location.href = 'login/Login.html'; // Redirige al login
+        window.location.href = 'login/Login.html'; 
         return false;
     }
     
@@ -264,18 +259,15 @@ function enviarComentario(event, idSeccion) {
         fecha: new Date().toLocaleString()
     };
     
-    // Agregar a la lista
     const lista = document.getElementById(`comentarios-${idSeccion}`);
     lista.appendChild(crearElementoComentario(comentario));
     
-    // Resetear formulario
     form.reset();
     form.querySelectorAll('.reacciones span').forEach(s => s.classList.remove('active'));
     
     return false;
 }
 
-// Crear elemento HTML del comentario
 function crearElementoComentario(comentario) {
     const div = document.createElement('div');
     div.className = 'comentario';
@@ -299,13 +291,13 @@ function crearElementoComentario(comentario) {
     return div;
 }
 
-// Manejar reacciones
+// reacciones
 function agregarReaccion(elemento, tipo) {
-    verificarUsuarioLogueado(); // Actualiza el estado del usuario
+    verificarUsuarioLogueado(); 
     
     if (!usuarioLogueado) {
         alert("Por favor inicia sesión para reaccionar");
-        window.location.href = 'login/Login.html'; // Redirige al login
+        window.location.href = 'login/Login.html'; 
         return;
     }
     
